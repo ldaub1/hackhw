@@ -1,0 +1,118 @@
+.contact {
+  padding: var(--section-padding);
+  background-color: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Green gradient glow at top */
+.contact-gradient-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, #344e38 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.contact-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-title {
+  font-size: clamp(18px, 3vw, 28px);
+  margin-bottom: 48px;
+  color: var(--white);
+  letter-spacing: 0.1em;
+}
+
+.contact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.contact-section {
+  transition: transform 0.3s ease;
+}
+
+.contact-section:hover {
+  transform: translateX(5px);
+}
+
+.contact-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--gray);
+  text-transform: capitalize;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.email-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.email-link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--white);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.email-link:hover {
+  color: rgba(120, 180, 140, 1);
+  transform: translateX(5px);
+}
+
+.address {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 14px;
+  color: var(--white);
+  line-height: 1.6;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--white);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.social-link:hover {
+  transform: translateY(-5px) scale(1.1);
+  color: rgba(120, 180, 140, 1);
+  box-shadow: 0 10px 30px rgba(52, 120, 70, 0.3);
+}
+
+.social-icon {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 768px) {
+  .contact-title {
+    margin-bottom: 32px;
+  }
+}

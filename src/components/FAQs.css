@@ -1,0 +1,127 @@
+.faqs {
+  padding: var(--section-padding);
+  padding-bottom: 120px;
+  background-color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Green gradient glow at top */
+.faqs-gradient-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, rgba(52, 78, 56, 0.25) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Green gradient glow at bottom */
+.faqs-gradient-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to top, rgba(52, 78, 56, 0.25) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.faqs-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.faqs-title {
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 48px;
+  color: var(--black);
+}
+
+.faqs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.faqs-column {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.faq-item {
+  transition: transform 0.3s ease;
+}
+
+.faq-item:hover {
+  transform: translateX(5px);
+}
+
+.faq-question {
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--black);
+  transition: color 0.3s ease;
+}
+
+.faq-item:hover .faq-question {
+  color: var(--green-accent);
+}
+
+.faq-answer {
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1.3vw, 14px);
+  line-height: 1.7;
+  color: var(--black);
+}
+
+/* Duck positioned at bottom right, touching edges */
+.duck-wrapper {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.duck-icon {
+  width: 180px;
+  height: auto;
+  display: block;
+  /* Remove white background if PNG has transparency issues */
+  mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+.duck-icon:hover {
+  transform: scale(1.05) rotate(-5deg);
+}
+
+@media (max-width: 768px) {
+  .faqs {
+    padding-bottom: 100px;
+  }
+  
+  .faqs-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .duck-wrapper {
+    right: 0;
+  }
+  
+  .duck-icon {
+    width: 120px;
+  }
+  
+  .faqs-gradient-top,
+  .faqs-gradient-bottom {
+    height: 60px;
+  }
+}

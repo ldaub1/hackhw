@@ -1,0 +1,218 @@
+.schedule {
+  padding: var(--section-padding);
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+}
+
+/* Green gradient glow at top - emanating from light section above */
+.schedule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: linear-gradient(to bottom, rgba(52, 78, 56, 0.5) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Green gradient glow at bottom - emanating from light section below */
+.schedule::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: linear-gradient(to top, rgba(52, 78, 56, 0.5) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Green blob gradient background - even deeper/darker */
+.schedule-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 20% 40%, #152419 0%, transparent 50%),
+    radial-gradient(ellipse 60% 60% at 80% 30%, #1a2d1f 0%, transparent 45%),
+    radial-gradient(ellipse 70% 50% at 50% 80%, #111d15 0%, transparent 50%),
+    radial-gradient(ellipse 90% 60% at 70% 60%, #18271c 0%, transparent 40%),
+    linear-gradient(160deg, #080e0a 0%, #0f1812 30%, #151f18 60%, #0d140f 100%);
+  z-index: 0;
+}
+
+.schedule-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.schedule-header {
+  position: sticky;
+  top: 40px;
+}
+
+.schedule-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.schedule-title {
+  font-size: clamp(20px, 3.5vw, 32px);
+  line-height: 1.4;
+  color: var(--white);
+}
+
+.schedule-btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 16px 36px;
+  border: 2px solid var(--white);
+  border-radius: 50px;
+  background-color: transparent;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  width: fit-content;
+  position: relative;
+  overflow: hidden;
+}
+
+.schedule-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: var(--white);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease;
+  z-index: -1;
+}
+
+.schedule-btn:hover {
+  color: var(--black);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(52, 120, 70, 0.3);
+}
+
+.schedule-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.schedule-day {
+  /* Day column */
+}
+
+.schedule-day-2 {
+  /* Center the shorter column relative to day 1 */
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.day-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 28px;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+
+.events-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.event-item {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.event-item:hover {
+  transform: translateX(5px);
+}
+
+.event-time {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  min-width: 55px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.event-name {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  color: var(--white);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.event-item:hover .event-name {
+  color: rgba(120, 180, 140, 1);
+}
+
+@media (max-width: 900px) {
+  .schedule-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .schedule-header {
+    position: static;
+  }
+  
+  .schedule-left {
+    text-align: center;
+    align-items: center;
+  }
+  
+  .schedule-grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .schedule-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .event-name {
+    font-size: 16px;
+  }
+}

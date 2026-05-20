@@ -1,0 +1,120 @@
+.sponsor {
+  padding: 100px 60px;
+  background-color: var(--cream);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Green gradient glow at top */
+.sponsor-gradient-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, rgba(52, 78, 56, 0.25) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Green gradient glow at bottom */
+.sponsor-gradient-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to top, rgba(52, 78, 56, 0.25) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.sponsor-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.sponsor-heading {
+  font-size: clamp(10px, 1.8vw, 14px);
+  color: var(--black);
+  letter-spacing: 0.25em;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+}
+
+.sponsor-logos {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  align-items: center;
+  justify-content: center;
+}
+
+.sponsor-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ng-logo-img {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+}
+
+.wolfram-logo-img {
+  max-width: 420px;
+  width: 100%;
+  height: auto;
+}
+
+/* HWVenture Logo Styles */
+.hwventure-logo {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+}
+
+.logo-letter-red {
+  font-family: 'Arial Black', 'Helvetica Neue', sans-serif;
+  font-size: 72px;
+  font-weight: 900;
+  fill: #c41e3a;
+}
+
+.logo-letter-black {
+  font-family: 'Arial Black', 'Helvetica Neue', sans-serif;
+  font-size: 72px;
+  font-weight: 900;
+  fill: #1a1a1a;
+}
+
+@media (max-width: 768px) {
+  .sponsor {
+    padding: 70px 30px;
+  }
+  
+  .sponsor-heading {
+    letter-spacing: 0.15em;
+    margin-bottom: 40px;
+  }
+  
+  .sponsor-logos {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .ng-logo-img {
+    max-width: 350px;
+  }
+  
+  .wolfram-logo-img {
+    max-width: 400px;
+  }
+  
+  .sponsor-gradient-top,
+  .sponsor-gradient-bottom {
+    height: 60px;
+  }
+}
